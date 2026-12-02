@@ -268,7 +268,7 @@ $("#cb").onclick=()=>open(true); $("#cx").onclick=$("#ov").onclick=()=>open(fals
 $("#co").onclick=()=>{open(false);$("#sum2").textContent=baht(total());$("#fm").style.display="grid";$("#ok").style.display="none";$("#md").classList.add("on")};
 $("#mc").onclick=$("#okb").onclick=()=>$("#md").classList.remove("on");
 // วาง URL ของ Apps Script Web App ตรงนี้ (ดู README.md) ถ้าเว้นว่างจะเป็นโหมดจำลอง ไม่ส่งข้อมูลไปไหน
-const SHEET_URL="";
+const SHEET_URL="https://script.google.com/macros/s/AKfycby6JSnphAkAxOcV-9B2SMQgIIgXC7jCmxbKZWm0h_kPq9oT_xVdM7VcrBPeiXaoKbJS/exec";
 $("#fm").onsubmit=async e=>{
   e.preventDefault(); const f=e.target, btn=f.querySelector("button:not([type])"), err=$("#err");
   err.textContent="";
