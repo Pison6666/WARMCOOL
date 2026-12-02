@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WarmCool | ผ้าคลุมสองด้าน</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500&display=swap" rel="stylesheet">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* โหมดเย็น = โทนหมึกน้ำเงิน, โหมดอุ่น = โทนกระดาษอุ่น */
+:root{--bg:#f5f7fa;--card:#fff;--raised:#eceff4;--ink:#111827;--sec:#4b5565;--mut:#6b7487;--ac:#1f6bc4;--line:rgba(17,24,39,.1);--cool:#1f6bc4;--warm:#b45309;--ez:cubic-bezier(.22,1,.36,1)}
+body.warm{--bg:#f7f4ee;--card:#fdfbf7;--raised:#efe9df;--ink:#1f1b16;--sec:#5e554a;--mut:#7b7266;--ac:#b45309;--line:rgba(31,27,22,.1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Thai",sans-serif;font-size:15px;line-height:1.6;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;transition:background-color .4s var(--ez),color .4s var(--ez)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1360px;margin:auto;padding:0 24px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:background-color .4s var(--ez)}
+nav{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:600;font-size:18px;line-height:1}
+.logo img{width:32px;height:32px;image-rendering:pixelated}
+nav .sp{flex:1}
+nav .l{text-decoration:none;color:var(--sec);transition:color .15s var(--ez)}
+nav .l:hover{color:var(--ink)}
+.tgl{display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;transition:border-color .15s var(--ez)}
+.tgl:hover{border-color:var(--ink)}
+.dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(90deg,var(--cool) 50%,var(--warm) 50%)}
+.bag{font-weight:500;height:32px}
+.bag span{color:var(--mut);margin-left:4px}
+@media(max-width:700px){nav .l{display:none}nav{gap:12px}}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;min-height:min(720px,calc(100svh - 64px));padding-top:48px;padding-bottom:48px}
+.hero h1{font-family:"Noto Serif Thai",serif;font-weight:500;font-size:clamp(40px,5.6vw,72px);line-height:1.25}
+.hero h1 .c{color:var(--cool)}.hero h1 .w{color:var(--warm)}
+.hero p{max-width:36rem;margin:24px 0 32px;color:var(--sec);font-size:18px;line-height:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:10px;background:var(--ink);color:var(--card);font-weight:500;text-decoration:none;transition:background-color .15s var(--ez),transform .15s var(--ez)}
+.btn:hover{background:var(--ac)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.hero .tile{aspect-ratio:1/1}
+.hero figcaption{display:flex;justify-content:space-between;gap:16px;padding-top:12px;color:var(--sec)}
+.hero figcaption a{color:var(--ink);font-weight:500}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:32px;min-height:0;padding-top:32px}.hero h1{font-size:clamp(36px,10vw,44px)}}
+/* sections */
+h2.t{display:flex;align-items:baseline;gap:12px;font-size:28px;font-weight:500;line-height:1.3;margin:64px 0 24px}
+h2.t small{margin-left:auto;font-size:14px;color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{text-decoration:none;display:block;animation:in .4s var(--ez) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.tile,.im,.stage{position:relative;background:var(--raised);overflow:hidden;border-radius:12px;transition:background-color .4s var(--ez)}
+.im{aspect-ratio:1/1.05}
+model-viewer{width:100%;height:100%;--poster-color:transparent;opacity:0;transition:opacity .5s var(--ez);touch-action:pan-y;background:transparent}
+.ok model-viewer{opacity:1}
+.sk{position:absolute;inset:0;background:linear-gradient(90deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%);background-size:200% 100%;animation:sh 1.4s linear infinite;transition:opacity .3s var(--ez)}
+.ok .sk{opacity:0;pointer-events:none}
+@keyframes sh{to{background-position:-200% 0}}
+.badge{position:absolute;left:16px;top:12px;font-size:13px;color:var(--mut);z-index:2}
+.hint2{position:absolute;right:12px;bottom:12px;font-size:12px;line-height:16px;color:var(--sec);z-index:2;background:var(--bg);padding:4px 12px;border-radius:6px}
+.card .bd{padding:12px 4px 32px}
+.card h3{font-size:16px;font-weight:500;line-height:24px}
+.card small{color:var(--mut);display:block;font-size:13px;line-height:20px}
+.card .pr{margin-top:8px;font-weight:500}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;margin:80px 0;border-top:1px solid var(--line);padding-top:32px}
+.feat h3{font-size:16px;font-weight:500}.feat p{color:var(--sec)}
+.contact{background:var(--raised);padding:48px 0;margin-top:32px;transition:background-color .4s var(--ez)}
+.contact .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.contact h3{font-size:16px;font-weight:500}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.contact dt{color:var(--mut)}.contact dd{margin:0}
+footer{padding:24px 0 40px;text-align:center;color:var(--mut);font-size:13px}
+/* detail */
+.back{display:inline-block;margin-top:24px;text-decoration:none;color:var(--sec)}
+.back:hover{color:var(--ink)}
+.pd{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;padding:24px 0 64px}
+@media(max-width:900px){.pd{grid-template-columns:1fr;gap:24px}}
+.stagewrap{position:sticky;top:88px;align-self:start}
+@media(max-width:900px){.stagewrap{position:static}}
+.stage{aspect-ratio:1/1}
+.stage model-viewer{cursor:grab}
+.views{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.views button{border:1px solid var(--line);border-radius:8px;height:32px;padding:0 12px;font-size:14px;color:var(--sec);transition:border-color .15s var(--ez),color .15s var(--ez)}
+.views button:hover,.views button.on{border-color:var(--ink);color:var(--ink)}
+.info .sub{color:var(--mut);font-size:14px}
+.info h1{font-size:clamp(28px,3.2vw,36px);line-height:1.3;font-weight:500;margin-top:4px}
+.info .price{font-size:24px;font-weight:500;margin:16px 0}
+.info .desc{margin-bottom:24px;color:var(--sec)}
+.sw{display:flex;flex-wrap:wrap;gap:8px 24px;margin-bottom:24px;font-size:14px;color:var(--sec)}
+.sw i{display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);vertical-align:middle;margin-right:8px}
+.info b{font-weight:500}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:8px 0 24px}
+.sizes button{border:1px solid var(--line);border-radius:10px;height:44px;transition:border-color .15s var(--ez)}
+.sizes button:hover{border-color:var(--ink)}
+.sizes button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.add{width:100%;height:52px;border-radius:10px;background:var(--ink);color:var(--card);font-weight:500;transition:background-color .15s var(--ez),transform .15s var(--ez)}
+.add:hover{background:var(--ac)}
+.add:active{transform:scale(.98)}
+.add:disabled{opacity:.4;pointer-events:none}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font-weight:500;cursor:pointer}
+details p,details li{color:var(--sec);margin-top:8px}
+details ul{padding-left:20px}
+/* ตะกร้า */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .3s var(--ez);z-index:30}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(432px,100%);background:var(--card);z-index:40;transform:translateX(100%);transition:transform .35s var(--ez);display:flex;flex-direction:column;padding:24px}
+.dr.on{transform:none}
+.dr header,.dr .hd{display:flex;justify-content:space-between;align-items:center}
+.items{flex:1;overflow:auto;margin:16px 0}
+.it{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it .t{flex:1}.it small{color:var(--mut)}
+.q{display:flex;align-items:center;gap:8px}
+.q button{width:32px;height:32px;border-radius:8px;background:var(--raised)}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:500;margin-bottom:16px}
+.md{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.5)}
+.md.on{display:grid}
+.md form,.md .ok2{background:var(--card);padding:24px;border-radius:16px;width:min(464px,100%);display:grid;gap:12px}
+input,textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;width:100%;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.o{border:1px solid var(--ink);border-radius:10px;height:52px}
+.x{font-size:20px;line-height:1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#/"><img src="logo.png" alt="">WarmCool</a>
+  <span class="sp"></span>
+  <a class="l" href="#/">สินค้า</a><a class="l" href="#contact" data-sc>ติดต่อเรา</a>
+  <button class="tgl" id="tg" aria-pressed="false"><i class="dot"></i><span id="tgt">โหมดเย็น</span></button>
+  <button class="bag" id="cb">ถุงของฉัน<span id="cn">0</span></button>
+</nav></div></header>
+
+<main id="app"></main>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div><h3>ติดต่อร้านค้า</h3><p style="color:var(--sec)">สั่งซื้อและสอบถามได้ทุกวัน</p></div>
+  <dl><dt>LINE</dt><dd>@warmcool</dd><dt>โทร</dt><dd>081-234-5678</dd></dl>
+  <dl><dt>อีเมล</dt><dd>hello@warmcool.example</dd><dt>เวลาทำการ</dt><dd>ทุกวัน 09:00–20:00</dd></dl>
+</div></section>
+<footer>© 2026 WarmCool · เว็บไซต์จำลองเพื่อการศึกษา</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="ถุงของฉัน">
+  <div class="hd"><h3 style="font-weight:500">ถุงของฉัน</h3><button class="x" id="cx" aria-label="ปิด">✕</button></div>
+  <div class="items" id="items"></div>
+  <div class="tot"><span>รวมทั้งหมด</span><span id="sum">฿0</span></div>
+  <button class="add" id="co">สั่งซื้อ</button>
+</aside>
+
+<div class="md" id="md">
+  <form id="fm">
+    <h3 style="font-weight:500">แบบฟอร์มสั่งซื้อ (จำลอง)</h3>
+    <input name="n" placeholder="ชื่อ-นามสกุล" required minlength="2">
+    <input name="t" placeholder="เบอร์โทร 10 หลัก" required pattern="0[0-9]{9}" inputmode="numeric">
+    <textarea name="a" placeholder="ที่อยู่จัดส่ง" rows="3" required></textarea>
+    <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <small style="color:var(--mut)">ข้อมูลที่กรอกจะถูกบันทึกลง Google Sheet ของร้านเพื่อใช้ติดต่อกลับเท่านั้น</small>
+    <div class="tot"><span>ยอดชำระ</span><span id="sum2"></span></div>
+    <p id="err" role="alert" style="color:#dc2626"></p>
+    <div class="row"><button type="button" class="o" id="mc">ยกเลิก</button><button class="add">ยืนยันสั่งซื้อ</button></div>
+  </form>
+  <div class="ok2" id="ok" style="display:none"><h3 style="font-weight:500">ได้รับคำสั่งซื้อแล้ว</h3><p style="color:var(--sec)">เว็บนี้เป็นร้านจำลองเพื่อการศึกษา ไม่มีการชำระเงินหรือจัดส่งจริง</p><button class="add" id="okb">ปิด</button></div>
+</div>
+
+<script>
+const KIDS=["S (3–5 ปี)","M (6–8 ปี)"];
+const P=[
+ {id:1,glb:"adult_plain",n:"ผ้าคลุมสองด้าน ผู้ใหญ่ ลายเรียบ",tag:"ผู้ใหญ่",p:590,sz:["ฟรีไซซ์"],c:[["ฟ้าเทา","#9fb4c7"],["ทรายอ่อน","#e6d8c3"]]},
+ {id:2,glb:"adult_plaid",n:"ผ้าคลุมสองด้าน ผู้ใหญ่ ลายสก็อต",tag:"ผู้ใหญ่",p:650,sz:["ฟรีไซซ์"],c:[["ครีมตาหมากรุก","#e8dcc4"],["ซับในม่วงหม่น","#8f7a98"]]},
+ {id:3,glb:"kids_bear",n:"ผ้าคลุมเด็ก ลายหมีพูห์",tag:"เด็ก",p:450,sz:KIDS,c:[["นอกมัสตาร์ด","#d9a521"],["ในแดงอิฐ","#b5483a"]]},
+ {id:4,glb:"kids_animal",n:"ผ้าคลุมเด็ก ลายสัตว์น้อย",tag:"เด็ก",p:450,sz:KIDS,c:[["นอกชมพูหม่น","#e3a5ad"],["ในเขียวมิ้นต์","#8fd1b5"]]},
+ {id:5,glb:"xl",n:"ผ้าคลุมสองด้าน ไซซ์ XL",tag:"ไซซ์พิเศษ",p:720,sz:["XL"],sub:"ไซซ์ XL"},
+ {id:6,glb:"set3",n:"เซต 3 ผืน พ่อ-แม่-ลูก",tag:"เซต",p:1490,sz:["เซต 3 ผืน"],sub:"พ่อ · แม่ · ลูก"}
+];
+const $=s=>document.querySelector(s), baht=n=>"฿"+n.toLocaleString("th-TH");
+const sub=p=>p.sub||p.c.map(c=>c[0]).join(" / ");
+const MV=(p,extra)=>`<model-viewer src="3d/${p.glb}.glb" alt="${p.n}" loading="lazy" camera-orbit="25deg 75deg auto" shadow-intensity="1" shadow-softness="1" exposure="1.05" environment-image="neutral" auto-rotate rotation-per-second="18deg" ${extra}></model-viewer>`;
+// skeleton หายเมื่อโมเดล 3D โหลดเสร็จจริง
+function watch(root){root.querySelectorAll("model-viewer").forEach(m=>{
+  const box=m.parentElement, done=()=>box.classList.add("ok");
+  m.addEventListener("load",done); m.addEventListener("error",()=>{done();box.insertAdjacentHTML("beforeend",'<span class="hint2">โหลดโมเดลไม่ได้ ต้องเปิดผ่าน start.bat</span>')});
+});}
+
+function home(){
+  const h=P[1];
+  $("#app").innerHTML=`
+  <section class="hero"><div class="wrap">
+    <div><h1>ผืนเดียว ใส่ได้ทั้ง<span class="c">เย็น</span>และ<span class="w">อุ่น</span></h1>
+    <p>ผ้าคลุมสองด้านสำหรับคนทำงานในห้องแอร์ พลิกด้านตามอากาศ ผ้านุ่ม ใส่สบาย มีตั้งแต่ไซซ์เด็กถึง XL</p>
+    <a class="btn" href="#shop" data-sc>ดูสินค้าทั้งหมด</a></div>
+    <figure><div class="tile"><div class="sk"></div>${MV(h,'camera-controls disable-zoom interaction-prompt="none"')}</div>
+      <figcaption><span>${h.n}</span><a href="#/p/${h.id}">${baht(h.p)} · ดูรายละเอียด</a></figcaption></figure>
+  </div></section>
+  <div class="wrap">
+    <h2 class="t" id="shop"><i class="dot"></i>สินค้าทั้งหมด <small>${P.length} รายการ · คลิกเพื่อดูแบบ 3D</small></h2>
+    <section class="grid">${P.map((p,i)=>`<a class="card" href="#/p/${p.id}" style="animation-delay:${i*50}ms">
+      <div class="im"><div class="sk"></div><span class="badge">${p.tag}</span>${MV(p,'disable-zoom interaction-prompt="none"')}</div>
+      <div class="bd"><h3>${p.n}</h3><small>${sub(p)}</small><div class="pr">${baht(p.p)}</div></div></a>`).join("")}</section>
+    <section class="feat">
+      <div><h3>สองด้าน สองสัมผัส</h3><p>ด้านหนึ่งสวมแล้วเย็น อีกด้านสวมแล้วอุ่น</p></div>
+      <div><h3>นุ่ม ใส่สบาย</h3><p>ใส่ทำงานได้ทั้งวัน ไม่อึดอัด</p></div>
+      <div><h3>หลายขนาดตัว</h3><p>ตั้งแต่เด็กถึงผู้ใหญ่ตัวใหญ่ และเซตครอบครัว</p></div>
+    </section>
+  </div>`;
+  watch($("#app"));
+}
+
+let size="";
+function detail(p){
+  size=p.sz[0];
+  $("#app").innerHTML=`<div class="wrap"><a class="back" href="#/">← กลับไปหน้าสินค้า</a>
+  <div class="pd">
+    <div class="stagewrap"><div class="stage"><div class="sk"></div>${MV(p,'camera-controls interaction-prompt="auto" min-camera-orbit="auto auto 60%" max-camera-orbit="auto auto 250%"')}<span class="hint2">ลากเพื่อหมุน · เลื่อนหรือจีบนิ้วเพื่อซูม</span></div>
+      <div class="views" id="views"><button data-o="25deg 75deg auto" class="on">มุมหน้า</button><button data-o="180deg 75deg auto">มุมหลัง</button><button data-o="90deg 75deg auto">ด้านข้าง</button><button data-o="0deg 20deg auto">มุมบน</button><button data-o="25deg 75deg 40%">ซูมใกล้</button></div></div>
+    <div class="info">
+      <div class="sub">${p.tag}</div><h1>${p.n}</h1><div class="price">${baht(p.p)}</div>
+      <p class="desc">ผ้าคลุมสองด้านที่ด้านหนึ่งสวมแล้วเย็น อีกด้านสวมแล้วอุ่น ผ้านุ่มใส่สบาย เหมาะกับคนที่ทำงานในห้องแอร์</p>
+      ${p.c?`<div class="sw">${p.c.map(c=>`<span><i style="background:${c[1]}"></i>${c[0]}</span>`).join("")}</div>`:""}
+      <b>เลือกขนาด</b><div class="sizes" id="sizes">${p.sz.map((s,i)=>`<button class="${i?"":"on"}">${s}</button>`).join("")}</div>
+      <button class="add" id="add">เพิ่มลงถุง</button>
+      <div style="margin-top:32px">
+        <details open><summary>รายละเอียดสินค้า</summary><ul><li>ผ้าคลุมสองด้าน ด้านเย็นและด้านอุ่น</li><li>ผ้านุ่ม ใส่สบาย</li><li>มีหลายขนาดตัว ตั้งแต่เด็กถึงผู้ใหญ่</li></ul></details>
+        <details><summary>เหมาะกับใคร</summary><p>กลุ่มคนที่อยู่ในห้องแอร์หรือทำงานห้องแอร์ และคนที่อยากได้ผ้าคลุมที่ใช้ได้ทั้งวันที่ร้อนและหนาว</p></details>
+        <details><summary>การดูแลรักษา</summary><p>ซักด้วยน้ำเย็น ไม่ใช้น้ำยาฟอกขาว ตากในที่ร่ม</p></details>
+        <details><summary>การจัดส่ง</summary><p>ขายออนไลน์ จัดส่งทั่วประเทศ สอบถามผ่าน LINE: @warmcool</p></details>
+      </div></div>
+  </div></div>`;
+  const a=$("#app"); watch(a);
+  const mv=a.querySelector("model-viewer");
+  $("#views").onclick=e=>{const b=e.target.closest("button");if(!b)return;mv.removeAttribute("auto-rotate");mv.cameraOrbit=b.dataset.o;mv.jumpCameraToGoal?.();
+    $("#views").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
+  $("#sizes").onclick=e=>{const b=e.target.closest("button");if(!b)return;size=b.textContent;$("#sizes").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))};
+  $("#add").onclick=()=>{add(p.id,size);open(true)};
+}
+
+function route(){
+  const m=location.hash.match(/^#\/p\/(\d+)/), p=m&&P.find(x=>x.id==m[1]);
+  if(location.hash==="#shop"||location.hash==="#contact")return;
+  p?detail(p):home(); scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+// ตะกร้า: key = "id|size", จำไว้ใน localStorage
+let cart={}; try{cart=JSON.parse(localStorage.wc2||"{}")}catch{}
+const price=k=>P.find(p=>p.id==k.split("|")[0]).p;
+const total=()=>Object.entries(cart).reduce((s,[k,q])=>s+price(k)*q,0), count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+function add(id,s){const k=id+"|"+s;cart[k]=(cart[k]||0)+1;render()}
+function render(){
+  try{localStorage.wc2=JSON.stringify(cart)}catch{}
+  $("#cn").textContent=count(); $("#sum").textContent=baht(total()); $("#co").disabled=!count();
+  $("#items").innerHTML=count()?Object.entries(cart).map(([k,q])=>{const [id,s]=k.split("|"),p=P.find(x=>x.id==id);
+    return `<div class="it"><div class="t"><b style="font-weight:500">${p.n}</b><br><small>ขนาด ${s} · ${baht(p.p)}</small></div><div class="q"><button data-m="${k}" aria-label="ลด">−</button>${q}<button data-p="${k}" aria-label="เพิ่ม">+</button></div></div>`}).join(""):'<p style="color:var(--mut);text-align:center;margin-top:48px">ถุงของคุณยังว่างอยู่</p>';
+}
+const open=on=>{$("#dr").classList.toggle("on",on);$("#ov").classList.toggle("on",on)};
+document.addEventListener("click",e=>{
+  const sc=e.target.closest("[data-sc]"); if(sc){e.preventDefault(); const go=()=>document.querySelector(sc.getAttribute("href"))?.scrollIntoView({behavior:"smooth"}); location.hash.startsWith("#/p/")?(location.hash="#/",setTimeout(go,200)):go(); return}
+  const t=e.target.closest("[data-m],[data-p]"); if(!t)return;
+  const k=t.dataset.m||t.dataset.p; cart[k]=(cart[k]||0)+(t.dataset.p?1:-1); if(cart[k]<=0)delete cart[k]; render();
+});
+$("#cb").onclick=()=>open(true); $("#cx").onclick=$("#ov").onclick=()=>open(false);
+$("#co").onclick=()=>{open(false);$("#sum2").textContent=baht(total());$("#fm").style.display="grid";$("#ok").style.display="none";$("#md").classList.add("on")};
+$("#mc").onclick=$("#okb").onclick=()=>$("#md").classList.remove("on");
+// วาง URL ของ Apps Script Web App ตรงนี้ (ดู README.md) ถ้าเว้นว่างจะเป็นโหมดจำลอง ไม่ส่งข้อมูลไปไหน
+const SHEET_URL="";
+$("#fm").onsubmit=async e=>{
+  e.preventDefault(); const f=e.target, btn=f.querySelector("button:not([type])"), err=$("#err");
+  err.textContent="";
+  if(f.website.value) return; // ช่องดักบอท ผู้ใช้จริงไม่เห็นและไม่กรอก
+  if(SHEET_URL){
+    btn.disabled=true; btn.textContent="กำลังส่ง";
+    const body={name:f.n.value.trim(),phone:f.t.value.trim(),address:f.a.value.trim(),total:total(),
+      items:Object.entries(cart).map(([k,q])=>{const [id,s]=k.split("|"),p=P.find(x=>x.id==id);return{name:p.n,size:s,qty:q,price:p.p}})};
+    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:JSON.stringify(body)}) } // text/plain ไม่ติด preflight; no-cors อ่านผลตอบกลับไม่ได้
+    catch{ err.textContent="ส่งไม่สำเร็จ ลองใหม่อีกครั้งหรือติดต่อทาง LINE"; btn.disabled=false; btn.textContent="ยืนยันสั่งซื้อ"; return }
+    btn.disabled=false; btn.textContent="ยืนยันสั่งซื้อ";
+  }
+  $("#fm").style.display="none";$("#ok").style.display="grid";cart={};render();f.reset();
+};
+$("#tg").onclick=()=>{const w=document.body.classList.toggle("warm");$("#tgt").textContent=w?"โหมดอุ่น":"โหมดเย็น";$("#tg").setAttribute("aria-pressed",w)};
+render(); route();
+</script>
+</body>
+</html>
